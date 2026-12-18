@@ -90,8 +90,9 @@ endif()
 add_library(butil_build_config INTERFACE)
 target_link_libraries(butil_build_config INTERFACE brpc_common_config)
 target_compile_definitions(butil_build_config INTERFACE ${BUTIL_DEFINITIONS})
+# The dependency prefix may also contain headers from a previous brpc install.
 target_include_directories(butil_build_config BEFORE INTERFACE
-    ${butil_generated_include_dir})
+    ${butil_generated_include_dir} ${BRPC_COMMON_INCLUDE_DIRS})
 target_include_directories(butil_build_config INTERFACE ${BUTIL_INCLUDE_DIRS})
 
 set(butil_crc32c_options)

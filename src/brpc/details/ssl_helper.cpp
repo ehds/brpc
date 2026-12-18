@@ -518,7 +518,7 @@ static int SetSSLOptions(SSL_CTX* ctx, const std::string& ciphers,
                     param, verify.expected_peer_name.c_str());
             } else {
                 rc = X509_VERIFY_PARAM_set1_host(
-                    param, verify.expected_peer_name.c_str(), 0);
+                    param, verify.expected_peer_name.c_str(), verify.expected_peer_name.size());
             }
             if (rc != 1) {
                 LOG(ERROR) << "Fail to set expected peer name "
